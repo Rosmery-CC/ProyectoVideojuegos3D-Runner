@@ -67,6 +67,6 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "ProyectoVideojuegos3D-Runner.slnx",
+    "dotnet.defaultSolution": "ProyectoVideojuegos3D-Shooter.slnx",
     "dotnet.enableWorkspaceBasedDevelopment": false
 }
