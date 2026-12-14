@@ -17,6 +17,7 @@ public class MovimientoJugador : MonoBehaviour
     public Animator animator;
 
     [HideInInspector] public bool atrapado = false;
+    [HideInInspector] public bool enCinematica = false;
 
     private bool isRunning;
     private bool jumpRequested;
@@ -39,12 +40,15 @@ public class MovimientoJugador : MonoBehaviour
 
     public void OnMove(InputAction.CallbackContext context)
     {
+        // Guarda siempre si tienes la tecla presionada, incluso durante el video
         moveInput = context.ReadValue<Vector2>();
     }
 
     public void OnJump(InputAction.CallbackContext context)
     {
-        if (context.performed && controller.isGrounded && !atrapado)
+        if (enCinematica || atrapado) return;
+
+        if (context.performed && controller.isGrounded)
         {
             jumpRequested = true;
         }
@@ -52,11 +56,13 @@ public class MovimientoJugador : MonoBehaviour
 
     private void Update()
     {
-        // Si fue atrapada, ignora el input pero sigue ejecutando la gravedad abajo
-        Vector3 desiredMoveDirection = atrapado ? Vector3.zero : GetDesiredMoveDirection();
+        bool bloqueado = atrapado || enCinematica;
+
+        // Si está atrapada o en el video no se mueve, pero apenas termine el video usa el moveInput que ya tenías presionado
+        Vector3 desiredMoveDirection = bloqueado ? Vector3.zero : GetDesiredMoveDirection();
         desiredMoveDirection = Vector3.ClampMagnitude(desiredMoveDirection, 1f);
 
-        isRunning = !atrapado && desiredMoveDirection.sqrMagnitude > 0.01f;
+        isRunning = !bloqueado && desiredMoveDirection.sqrMagnitude > 0.01f;
 
         if (isRunning && modelTransform != null)
         {
@@ -77,7 +83,7 @@ public class MovimientoJugador : MonoBehaviour
             verticalVelocity = -2f;
         }
 
-        if (jumpRequested && !atrapado)
+        if (jumpRequested && !bloqueado)
         {
             verticalVelocity = jumpForce;
             jumpRequested = false;
@@ -88,13 +94,11 @@ public class MovimientoJugador : MonoBehaviour
             }
         }
 
-        // La gravedad sigue funcionando siempre para que nunca flote al ser atrapada
         verticalVelocity += gravity * Time.deltaTime;
 
         move.y = verticalVelocity;
         controller.Move(move * Time.deltaTime);
 
-        // Solo actualiza animaciones normales mientras no esté tirada en el suelo
         if (animator != null && !atrapado)
         {
             animator.SetBool(IsRunningHash, isRunning);

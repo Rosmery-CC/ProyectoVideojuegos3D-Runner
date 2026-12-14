@@ -16,7 +16,7 @@ public class VideoIntroController : MonoBehaviour
 
     private void Start()
     {
-        if (scriptKaya != null) scriptKaya.enabled = false;
+        if (scriptKaya != null) scriptKaya.enCinematica = true;
         if (scriptPolicia != null) scriptPolicia.enabled = false;
 
         if (videoPlayer != null)
@@ -33,7 +33,7 @@ public class VideoIntroController : MonoBehaviour
 
     private void Update()
     {
-        if (!terminando && (Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0)))
+        if (!terminando && (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.Escape)))
         {
             SaltarIntro();
         }
@@ -72,13 +72,12 @@ public class VideoIntroController : MonoBehaviour
             videoPlayer.enabled = false;
         }
 
-        // Apaga el reproductor por completo para que no quede ningún fotograma fantasma
         gameObject.SetActive(false);
     }
 
     private void EmpezarJuego()
     {
-        if (scriptKaya != null) scriptKaya.enabled = true;
+        if (scriptKaya != null) scriptKaya.enCinematica = false;
         if (scriptPolicia != null) scriptPolicia.enabled = true;
     }
 
