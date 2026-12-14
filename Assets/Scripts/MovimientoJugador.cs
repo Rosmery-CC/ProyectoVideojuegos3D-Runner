@@ -1,57 +1,124 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
-public class NewMonoBehaviourScript : MonoBehaviour
+[RequireComponent(typeof(CharacterController))]
+public class MovimientoJugador : MonoBehaviour
 {
-    public float velocidad = 6f;
-    public float fuerzaSalto = 5f;
-    public Transform camara;
-    public Vector3 distanciaCamara = new Vector3(0f, 4f, -6f);
-    public float limiteBorde = 9.5f;
+    private CharacterController controller;
 
-    private Rigidbody rb;
-    private bool enElSuelo = true;
+    public float runSpeed = 6f;
+    public float jumpForce = 7f;
+    public float gravity = -18f;
+    public float rotationSmoothness = 15f;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [Header("Referencias")]
+    public Transform modelTransform;
+    public Transform cameraPivot;
+    public Animator animator;
+
+    [HideInInspector] public bool atrapado = false;
+
+    private bool isRunning;
+    private bool jumpRequested;
+    private Vector2 moveInput;
+    private float verticalVelocity;
+
+    private static readonly int IsRunningHash = Animator.StringToHash("IsRunning");
+    private static readonly int GroundedHash = Animator.StringToHash("Grounded");
+    private static readonly int VerticalVelocityHash = Animator.StringToHash("VerticalVelocity");
+    private static readonly int JumpHash = Animator.StringToHash("Jump");
+
+    private void Start()
     {
-        rb = GetComponent<Rigidbody>();
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        // Movimiento con WASD o flechas
-        float moverX = Input.GetAxis("Horizontal");
-        float moverZ = Input.GetAxis("Vertical");
-
-        Vector3 movimiento = new Vector3(moverX, 0f, moverZ) * velocidad;
-        rb.linearVelocity = new Vector3(movimiento.x, rb.linearVelocity.y, movimiento.z);
-
-        // Salto con Espacio
-        if (Input.GetKeyDown(KeyCode.Space) && enElSuelo)
+        controller = GetComponent<CharacterController>();
+        if (animator == null)
         {
-            rb.AddForce(Vector3.up * fuerzaSalto, ForceMode.Impulse);
-            enElSuelo = false;
-        }
-
-        // Limitar el borde izquierdo y derecho (Eje X)
-        Vector3 posicionActual = transform.position;
-        posicionActual.x = Mathf.Clamp(posicionActual.x, -limiteBorde, limiteBorde);
-        transform.position = posicionActual;
-    }
-
-    // LateUpdate se ejecuta después de mover al jugador para que la cámara no tiemble
-    void LateUpdate()
-    {
-        if (camara != null)
-        {
-            camara.position = transform.position + distanciaCamara;
-            camara.LookAt(transform.position + Vector3.up * 1.5f);
+            animator = GetComponentInChildren<Animator>();
         }
     }
 
-    void OnCollisionEnter(Collision collision)
+    public void OnMove(InputAction.CallbackContext context)
     {
-        enElSuelo = true;
+        moveInput = context.ReadValue<Vector2>();
+    }
+
+    public void OnJump(InputAction.CallbackContext context)
+    {
+        if (context.performed && controller.isGrounded && !atrapado)
+        {
+            jumpRequested = true;
+        }
+    }
+
+    private void Update()
+    {
+        // Si fue atrapada, ignora el input pero sigue ejecutando la gravedad abajo
+        Vector3 desiredMoveDirection = atrapado ? Vector3.zero : GetDesiredMoveDirection();
+        desiredMoveDirection = Vector3.ClampMagnitude(desiredMoveDirection, 1f);
+
+        isRunning = !atrapado && desiredMoveDirection.sqrMagnitude > 0.01f;
+
+        if (isRunning && modelTransform != null)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(desiredMoveDirection, Vector3.up);
+            modelTransform.rotation = Quaternion.Slerp(
+                modelTransform.rotation,
+                targetRotation,
+                rotationSmoothness * Time.deltaTime
+            );
+        }
+
+        Vector3 move = isRunning ? desiredMoveDirection * runSpeed : Vector3.zero;
+
+        bool isGrounded = controller.isGrounded;
+
+        if (isGrounded && verticalVelocity < 0f)
+        {
+            verticalVelocity = -2f;
+        }
+
+        if (jumpRequested && !atrapado)
+        {
+            verticalVelocity = jumpForce;
+            jumpRequested = false;
+
+            if (animator != null)
+            {
+                animator.SetTrigger(JumpHash);
+            }
+        }
+
+        // La gravedad sigue funcionando siempre para que nunca flote al ser atrapada
+        verticalVelocity += gravity * Time.deltaTime;
+
+        move.y = verticalVelocity;
+        controller.Move(move * Time.deltaTime);
+
+        // Solo actualiza animaciones normales mientras no esté tirada en el suelo
+        if (animator != null && !atrapado)
+        {
+            animator.SetBool(IsRunningHash, isRunning);
+            animator.SetBool(GroundedHash, controller.isGrounded);
+            animator.SetFloat(VerticalVelocityHash, verticalVelocity);
+        }
+    }
+
+    private Vector3 GetDesiredMoveDirection()
+    {
+        if (cameraPivot == null)
+        {
+            return new Vector3(moveInput.x, 0f, moveInput.y);
+        }
+
+        Vector3 forward = cameraPivot.forward;
+        Vector3 right = cameraPivot.right;
+
+        forward.y = 0f;
+        right.y = 0f;
+
+        forward.Normalize();
+        right.Normalize();
+
+        return forward * moveInput.y + right * moveInput.x;
     }
 }
