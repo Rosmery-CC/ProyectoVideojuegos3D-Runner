@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 05abb6564b5be0c4dbcaca79d821bca2
+guid: aa7a12452ccb8334e8d1c1cc805f2ed0
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6428043885129688519
-    second: salir_0
+      213: 8642679772125156977
+    second: mnn_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -74,10 +74,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 16384
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: salir_0
+      name: mnn_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1536
-        height: 319
+        width: 1672
+        height: 644
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7c5e6c53bdff43950800000000000000
-      internalID: 6428043885129688519
+      spriteID: 17659fc3677f0f770800000000000000
+      internalID: 8642679772125156977
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      salir_0: 6428043885129688519
+      mnn_0: 8642679772125156977
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

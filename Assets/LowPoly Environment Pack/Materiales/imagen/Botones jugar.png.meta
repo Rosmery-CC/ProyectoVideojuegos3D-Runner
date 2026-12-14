@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 8b587e0953511134ba7147a5835607c8
+guid: 0f08835dd2403a7468136fc59202a080
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3805375519084366088
-    second: "Botones de men\xFA coloridos para juego de carreras_0"
+      213: -4702438292826615144
+    second: Botones jugar_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -74,10 +74,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 4096
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "Botones de men\xFA coloridos para juego de carreras_0"
+      name: Botones jugar_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1515
-        height: 373
+        width: 1536
+        height: 346
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8f6320c8027903bc0800000000000000
-      internalID: -3805375519084366088
+      spriteID: 89210e989459dbeb0800000000000000
+      internalID: -4702438292826615144
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      "Botones de men\xFA coloridos para juego de carreras_0": -3805375519084366088
+      Botones jugar_0: -4702438292826615144
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
