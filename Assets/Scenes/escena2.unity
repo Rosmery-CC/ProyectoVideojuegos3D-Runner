@@ -842,7 +842,7 @@ MonoBehaviour:
   distanciaMaximaRescate: 16
   limiteCaidaY: -10
   retrasoReinicio: 3
-  objetivo: {fileID: 0}
+  objetivo: {fileID: 2114846860}
   modelTransform: {fileID: 72527439}
   animator: {fileID: 72527443}
 --- !u!143 &72527441
@@ -5820,6 +5820,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5244387414252548153}
     m_Modifications:
+    - target: {fileID: 1151375710608390091, guid: 68cc043556672e04b92b61ead3850451, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 1165710289825883614, guid: 68cc043556672e04b92b61ead3850451, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1186760298397066769, guid: 68cc043556672e04b92b61ead3850451, type: 3}
       propertyPath: m_LocalScale.x
       value: 3
@@ -5880,9 +5888,37 @@ PrefabInstance:
       propertyPath: m_Name
       value: Monedas  (24)
       objectReference: {fileID: 0}
+    - target: {fileID: 1560690676591025229, guid: 68cc043556672e04b92b61ead3850451, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 4097673032799132048, guid: 68cc043556672e04b92b61ead3850451, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 4102736617814661291, guid: 68cc043556672e04b92b61ead3850451, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 6790846037413252884, guid: 68cc043556672e04b92b61ead3850451, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 6918194368075820650, guid: 68cc043556672e04b92b61ead3850451, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
     - target: {fileID: 7032100963756642891, guid: 68cc043556672e04b92b61ead3850451, type: 3}
       propertyPath: m_LocalPosition.z
       value: -2.93
+      objectReference: {fileID: 0}
+    - target: {fileID: 7077680749092927584, guid: 68cc043556672e04b92b61ead3850451, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 8324351072553375855, guid: 68cc043556672e04b92b61ead3850451, type: 3}
+      propertyPath: m_TagString
+      value: Coin
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11646,6 +11682,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5244387414252548153}
     m_Modifications:
+    - target: {fileID: 371584937844195870, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 584503748209262095, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 1241764609019875551, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 3059535949971929178, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 3279923049605767514, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
     - target: {fileID: 3807348803142189985, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
       propertyPath: m_LocalScale.x
       value: 3
@@ -11705,6 +11761,14 @@ PrefabInstance:
     - target: {fileID: 3831033942834603935, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
       propertyPath: m_Name
       value: monedas-cuidadd (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7564642467092633847, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 9056843700645975739, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12648,6 +12712,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5244387414252548153}
     m_Modifications:
+    - target: {fileID: 371584937844195870, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 584503748209262095, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 1241764609019875551, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 3059535949971929178, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 3279923049605767514, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
     - target: {fileID: 3807348803142189985, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
       propertyPath: m_LocalScale.x
       value: 3
@@ -12707,6 +12791,14 @@ PrefabInstance:
     - target: {fileID: 3831033942834603935, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
       propertyPath: m_Name
       value: monedas-cuidadd (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7564642467092633847, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 9056843700645975739, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -13244,6 +13336,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5244387414252548153}
     m_Modifications:
+    - target: {fileID: 371584937844195870, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 584503748209262095, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 1241764609019875551, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 3059535949971929178, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 3279923049605767514, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
     - target: {fileID: 3807348803142189985, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
       propertyPath: m_LocalScale.x
       value: 3
@@ -13303,6 +13415,14 @@ PrefabInstance:
     - target: {fileID: 3831033942834603935, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
       propertyPath: m_Name
       value: monedas-cuidadd (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7564642467092633847, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 9056843700645975739, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -14519,6 +14639,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5244387414252548153}
     m_Modifications:
+    - target: {fileID: 371584937844195870, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 584503748209262095, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 1241764609019875551, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 3059535949971929178, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 3279923049605767514, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
     - target: {fileID: 3807348803142189985, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
       propertyPath: m_LocalScale.x
       value: 3
@@ -14578,6 +14718,14 @@ PrefabInstance:
     - target: {fileID: 3831033942834603935, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
       propertyPath: m_Name
       value: monedas-cuidadd (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7564642467092633847, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 9056843700645975739, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -17438,6 +17586,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5244387414252548153}
     m_Modifications:
+    - target: {fileID: 1151375710608390091, guid: 68cc043556672e04b92b61ead3850451, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
     - target: {fileID: 1186760298397066769, guid: 68cc043556672e04b92b61ead3850451, type: 3}
       propertyPath: m_LocalScale.x
       value: 3
@@ -17498,13 +17650,41 @@ PrefabInstance:
       propertyPath: m_Name
       value: Monedas  (25)
       objectReference: {fileID: 0}
+    - target: {fileID: 1560690676591025229, guid: 68cc043556672e04b92b61ead3850451, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 4097673032799132048, guid: 68cc043556672e04b92b61ead3850451, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 4102736617814661291, guid: 68cc043556672e04b92b61ead3850451, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
     - target: {fileID: 5540129712223672214, guid: 68cc043556672e04b92b61ead3850451, type: 3}
       propertyPath: m_LocalPosition.y
       value: 1.638
       objectReference: {fileID: 0}
+    - target: {fileID: 6790846037413252884, guid: 68cc043556672e04b92b61ead3850451, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 6918194368075820650, guid: 68cc043556672e04b92b61ead3850451, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
     - target: {fileID: 7032100963756642891, guid: 68cc043556672e04b92b61ead3850451, type: 3}
       propertyPath: m_LocalPosition.z
       value: -2.93
+      objectReference: {fileID: 0}
+    - target: {fileID: 7077680749092927584, guid: 68cc043556672e04b92b61ead3850451, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 8324351072553375855, guid: 68cc043556672e04b92b61ead3850451, type: 3}
+      propertyPath: m_TagString
+      value: Coin
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18969,6 +19149,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5244387414252548153}
     m_Modifications:
+    - target: {fileID: 1151375710608390091, guid: 68cc043556672e04b92b61ead3850451, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
     - target: {fileID: 1186760298397066769, guid: 68cc043556672e04b92b61ead3850451, type: 3}
       propertyPath: m_LocalScale.x
       value: 3
@@ -19029,13 +19213,41 @@ PrefabInstance:
       propertyPath: m_Name
       value: Monedas  (26)
       objectReference: {fileID: 0}
+    - target: {fileID: 1560690676591025229, guid: 68cc043556672e04b92b61ead3850451, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 4097673032799132048, guid: 68cc043556672e04b92b61ead3850451, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 4102736617814661291, guid: 68cc043556672e04b92b61ead3850451, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
     - target: {fileID: 5540129712223672214, guid: 68cc043556672e04b92b61ead3850451, type: 3}
       propertyPath: m_LocalPosition.y
       value: 1.53
       objectReference: {fileID: 0}
+    - target: {fileID: 6790846037413252884, guid: 68cc043556672e04b92b61ead3850451, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 6918194368075820650, guid: 68cc043556672e04b92b61ead3850451, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
     - target: {fileID: 7032100963756642891, guid: 68cc043556672e04b92b61ead3850451, type: 3}
       propertyPath: m_LocalPosition.z
       value: -2.93
+      objectReference: {fileID: 0}
+    - target: {fileID: 7077680749092927584, guid: 68cc043556672e04b92b61ead3850451, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 8324351072553375855, guid: 68cc043556672e04b92b61ead3850451, type: 3}
+      propertyPath: m_TagString
+      value: Coin
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -21214,6 +21426,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5244387414252548153}
     m_Modifications:
+    - target: {fileID: 371584937844195870, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 584503748209262095, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 1241764609019875551, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 3059535949971929178, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 3279923049605767514, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
     - target: {fileID: 3807348803142189985, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
       propertyPath: m_LocalScale.x
       value: 3
@@ -21273,6 +21505,14 @@ PrefabInstance:
     - target: {fileID: 3831033942834603935, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
       propertyPath: m_Name
       value: monedas-cuidadd (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7564642467092633847, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
+      objectReference: {fileID: 0}
+    - target: {fileID: 9056843700645975739, guid: 475455a233118d84d8d3d90a7d58211a, type: 3}
+      propertyPath: m_TagString
+      value: Coin
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -26135,7 +26375,7 @@ GameObject:
   - component: {fileID: 2114846856}
   - component: {fileID: 2114846855}
   - component: {fileID: 2114846854}
-  - component: {fileID: 2114846853}
+  - component: {fileID: 2114846861}
   m_Layer: 0
   m_Name: kaya
   m_TagString: Untagged
@@ -26143,19 +26383,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &2114846853
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2114846852}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 31cfff29fc979504e9254a60bd58b7d0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CoinDetect
-  uiManager: {fileID: 0}
 --- !u!54 &2114846854
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -26428,6 +26655,19 @@ Transform:
   - {fileID: 1539551089}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2114846861
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2114846852}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31cfff29fc979504e9254a60bd58b7d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CoinDetect
+  uiManager: {fileID: 0}
 --- !u!4 &2118588909 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1214472070875330755, guid: 021974af0971d2d4fb62613206e166da, type: 3}
