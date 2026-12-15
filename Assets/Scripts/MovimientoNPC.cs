@@ -1,9 +1,10 @@
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.SceneManagement;
 using System.Collections;
 
 [RequireComponent(typeof(CharacterController))]
-public class MovimientoJugador2 : MonoBehaviour
+public class MovimientoNPC : MonoBehaviour
 {
     private CharacterController controller;
 
@@ -35,7 +36,7 @@ public class MovimientoJugador2 : MonoBehaviour
     public float limiteCaidaY = -10f;
 
     [Header("Reinicio")]
-    public float retrasoReinicio = 3f;   // segundos que Kaya queda en el piso antes de reiniciar
+    public float retrasoReinicio = 3f;
 
     [Header("Referencias")]
     public Transform objetivo;
@@ -49,12 +50,21 @@ public class MovimientoJugador2 : MonoBehaviour
     private float verticalVelocity;
     private Vector3 direccionPlacaje;
 
+    // Escalas originales (para evitar que el NPC crezca)
+    private Vector3 escalaOriginal;
+    private Vector3 escalaModeloOriginal;
+
     private static readonly int JumpHash = Animator.StringToHash("Jump");
     private static readonly int PlacajeHash = Animator.StringToHash("Placaje");
 
     private void Start()
     {
         controller = GetComponent<CharacterController>();
+
+        // El NavMeshAgent interfiere con el CharacterController
+        NavMeshAgent agente = GetComponent<NavMeshAgent>();
+        if (agente != null)
+            agente.enabled = false;
 
         if (animator == null)
             animator = GetComponentInChildren<Animator>();
@@ -64,6 +74,28 @@ public class MovimientoJugador2 : MonoBehaviour
             GameObject player = GameObject.FindGameObjectWithTag("Player");
             if (player != null)
                 objetivo = player.transform;
+        }
+
+        escalaOriginal = transform.localScale;
+        if (modelTransform != null)
+            escalaModeloOriginal = modelTransform.localScale;
+
+        if (capaObstaculos.value == 0)
+            Debug.LogWarning("MovimientoNPC: 'Capa Obstaculos' está en Nothing. No detectará obstáculos.");
+    }
+
+    private void LateUpdate()
+    {
+        if (transform.localScale != escalaOriginal)
+        {
+            Debug.LogWarning("La escala del NPC cambió a " + transform.localScale + ". Se restauró.");
+            transform.localScale = escalaOriginal;
+        }
+
+        if (modelTransform != null && modelTransform.localScale != escalaModeloOriginal)
+        {
+            Debug.LogWarning("La escala del modelo cambió a " + modelTransform.localScale + ". Se restauró.");
+            modelTransform.localScale = escalaModeloOriginal;
         }
     }
 
@@ -282,7 +314,6 @@ public class MovimientoJugador2 : MonoBehaviour
 
     private IEnumerator ReiniciarPartida()
     {
-        // Kaya cae al piso y se queda ahí unos segundos; recién después reinicia
         yield return new WaitForSeconds(retrasoReinicio);
 
         Time.timeScale = 1f;
