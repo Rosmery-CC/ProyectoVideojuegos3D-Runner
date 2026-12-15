@@ -421,7 +421,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -634, y: -353}
+  m_AnchoredPosition: {x: -700, y: 0}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &321156465
@@ -500,7 +500,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -3805375519084366088, guid: 8b587e0953511134ba7147a5835607c8, type: 3}
+  m_Sprite: {fileID: -4702438292826615144, guid: 5e09dc1c2c29e2945a360d54e6a60ede, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -554,7 +554,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 600, y: -358}
+  m_AnchoredPosition: {x: -700, y: -300}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &402790223
@@ -633,7 +633,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 6428043885129688519, guid: 05abb6564b5be0c4dbcaca79d821bca2, type: 3}
+  m_Sprite: {fileID: 1222597628052478147, guid: 273d9b9ef61e47b419f82423489b1cbe, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -849,7 +849,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 6516821866097788534, guid: 71bcb97375a54a342b524c7905952273, type: 3}
+  m_Sprite: {fileID: -6996189955857023585, guid: cd3648eeffb91504ab52347605c127e9, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -879,6 +879,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b81da9d29ac81b4c931ee5ed873ce2e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuSystem
+  escenaMenu: Menu
+  escenaNiveles: Niveles
+  escenaNivel1: Nivel 1
+  escenaNivel2: escena2
 --- !u!1 &963437849
 GameObject:
   m_ObjectHideFlags: 0
@@ -1179,7 +1183,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 17, y: -359}
+  m_AnchoredPosition: {x: -700, y: -150}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1158594748
@@ -1258,7 +1262,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1469917370422211758, guid: dfe8e19c38d161141aa43c653526bfe6, type: 3}
+  m_Sprite: {fileID: -5160744194071927422, guid: 0ed30f09c97b3c743b1a76002f34a1c1, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

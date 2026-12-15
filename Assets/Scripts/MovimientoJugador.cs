@@ -6,10 +6,17 @@ public class MovimientoJugador : MonoBehaviour
 {
     private CharacterController controller;
 
+    [Header("Velocidades")]
+    public float walkSpeed = 4f;
     public float runSpeed = 6f;
+    public float sprintSpeed = 10f;       // velocidad al mantener Shift
     public float jumpForce = 7f;
     public float gravity = -18f;
     public float rotationSmoothness = 15f;
+
+    [Header("Modo Runner")]
+    public bool autoCorrer = true;        // true = avanza solo hacia adelante
+    public float velocidadLateral = 5f;   // velocidad izquierda/derecha en modo runner
 
     [Header("Referencias")]
     public Transform modelTransform;
@@ -33,14 +40,11 @@ public class MovimientoJugador : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         if (animator == null)
-        {
             animator = GetComponentInChildren<Animator>();
-        }
     }
 
     public void OnMove(InputAction.CallbackContext context)
     {
-        // Guarda siempre si tienes la tecla presionada, incluso durante el video
         moveInput = context.ReadValue<Vector2>();
     }
 
@@ -49,20 +53,21 @@ public class MovimientoJugador : MonoBehaviour
         if (enCinematica || atrapado) return;
 
         if (context.performed && controller.isGrounded)
-        {
             jumpRequested = true;
-        }
     }
 
     private void Update()
     {
         bool bloqueado = atrapado || enCinematica;
 
-        // Si está atrapada o en el video no se mueve, pero apenas termine el video usa el moveInput que ya tenías presionado
         Vector3 desiredMoveDirection = bloqueado ? Vector3.zero : GetDesiredMoveDirection();
         desiredMoveDirection = Vector3.ClampMagnitude(desiredMoveDirection, 1f);
 
         isRunning = !bloqueado && desiredMoveDirection.sqrMagnitude > 0.01f;
+
+        // Shift para correr más rápido
+        bool sprint = Keyboard.current != null && Keyboard.current.leftShiftKey.isPressed;
+        float velocidadActual = sprint ? sprintSpeed : runSpeed;
 
         if (isRunning && modelTransform != null)
         {
@@ -74,14 +79,26 @@ public class MovimientoJugador : MonoBehaviour
             );
         }
 
-        Vector3 move = isRunning ? desiredMoveDirection * runSpeed : Vector3.zero;
+        Vector3 move = Vector3.zero;
+        if (isRunning)
+        {
+            if (autoCorrer)
+            {
+                // Adelante a velocidad de correr + lateral aparte
+                Vector3 adelante = GetForward() * velocidadActual;
+                Vector3 lateral = GetRight() * (moveInput.x * velocidadLateral);
+                move = adelante + lateral;
+            }
+            else
+            {
+                move = desiredMoveDirection * velocidadActual;
+            }
+        }
 
         bool isGrounded = controller.isGrounded;
 
         if (isGrounded && verticalVelocity < 0f)
-        {
             verticalVelocity = -2f;
-        }
 
         if (jumpRequested && !bloqueado)
         {
@@ -89,9 +106,7 @@ public class MovimientoJugador : MonoBehaviour
             jumpRequested = false;
 
             if (animator != null)
-            {
                 animator.SetTrigger(JumpHash);
-            }
         }
 
         verticalVelocity += gravity * Time.deltaTime;
@@ -107,22 +122,27 @@ public class MovimientoJugador : MonoBehaviour
         }
     }
 
+    private Vector3 GetForward()
+    {
+        Vector3 f = cameraPivot != null ? cameraPivot.forward : Vector3.forward;
+        f.y = 0f;
+        return f.normalized;
+    }
+
+    private Vector3 GetRight()
+    {
+        Vector3 r = cameraPivot != null ? cameraPivot.right : Vector3.right;
+        r.y = 0f;
+        return r.normalized;
+    }
+
     private Vector3 GetDesiredMoveDirection()
     {
-        if (cameraPivot == null)
-        {
-            return new Vector3(moveInput.x, 0f, moveInput.y);
-        }
+        // Modo runner: siempre avanza, A/D mueve a los lados
+        if (autoCorrer)
+            return GetForward() + GetRight() * moveInput.x;
 
-        Vector3 forward = cameraPivot.forward;
-        Vector3 right = cameraPivot.right;
-
-        forward.y = 0f;
-        right.y = 0f;
-
-        forward.Normalize();
-        right.Normalize();
-
-        return forward * moveInput.y + right * moveInput.x;
+        // Modo libre: WASD normal
+        return GetForward() * moveInput.y + GetRight() * moveInput.x;
     }
 }

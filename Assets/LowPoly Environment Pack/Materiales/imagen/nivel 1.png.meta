@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 05abb6564b5be0c4dbcaca79d821bca2
+guid: 6b6f45e3c9fb8fa4199d1a7902c98d76
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6428043885129688519
-    second: salir_0
+      213: -7095183246503760146
+    second: nivel 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -77,7 +77,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: salir_0
+      name: nivel 1_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1536
-        height: 319
+        width: 1535
+        height: 343
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7c5e6c53bdff43950800000000000000
-      internalID: 6428043885129688519
+      spriteID: eee27dfdd68d88d90800000000000000
+      internalID: -7095183246503760146
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      salir_0: 6428043885129688519
+      nivel 1_0: -7095183246503760146
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

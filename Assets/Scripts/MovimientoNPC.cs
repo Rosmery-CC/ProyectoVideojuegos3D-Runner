@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using System.Collections;
 
 [RequireComponent(typeof(CharacterController))]
@@ -10,14 +11,14 @@ public class MovimientoJugador2 : MonoBehaviour
     public float runSpeed = 5.5f;
     public float sprintSpeed = 7.5f;
     public float distanciaParaAcelerar = 8f;
-    public float jumpForce = 7.2f;               // Fuerza de salto para pasar los troncos
+    public float jumpForce = 7.2f;
     public float gravity = -18f;
     public float rotationSmoothness = 15f;
 
     [Header("Detección y Salto de Obstáculos")]
-    public LayerMask capaObstaculos;             // Marca la capa de tus troncos y obstáculos
-    public float distanciaSaltoObstaculo = 2.2f; // Distancia a la que salta al detectar un tronco
-    public float alturaMaxSaltable = 1.3f;       // Obstáculos más bajos que esto los salta; muros más altos los rodea
+    public LayerMask capaObstaculos;
+    public float distanciaSaltoObstaculo = 2.2f;
+    public float alturaMaxSaltable = 1.3f;
     public float fuerzaEsquive = 1.8f;
 
     [Header("Placaje y Captura")]
@@ -32,6 +33,9 @@ public class MovimientoJugador2 : MonoBehaviour
     [Header("Rescate si cae o se queda atrás")]
     public float distanciaMaximaRescate = 16f;
     public float limiteCaidaY = -10f;
+
+    [Header("Reinicio")]
+    public float retrasoReinicio = 3f;   // segundos que Kaya queda en el piso antes de reiniciar
 
     [Header("Referencias")]
     public Transform objetivo;
@@ -92,7 +96,6 @@ public class MovimientoJugador2 : MonoBehaviour
         direccion.y = 0f;
         float distanciaAlObjetivo = direccion.magnitude;
 
-        // Solo hace placaje si está cerca y tocando el suelo
         if (distanciaAlObjetivo <= distanciaPlacaje && puedeHacerPlacaje && controller.isGrounded)
         {
             StartCoroutine(IniciarPlacaje(direccion.normalized));
@@ -115,7 +118,6 @@ public class MovimientoJugador2 : MonoBehaviour
         float velocidadActual = (distanciaAlObjetivo > distanciaParaAcelerar) ? sprintSpeed : runSpeed;
         Vector3 move = isRunning ? desiredMoveDirection * velocidadActual : Vector3.zero;
 
-        // Gravedad y Salto automático cuando se aproxima a un tronco u obstáculo bajo
         if (controller.isGrounded)
         {
             if (verticalVelocity < 0f)
@@ -137,12 +139,12 @@ public class MovimientoJugador2 : MonoBehaviour
 
         controller.Move(move * Time.deltaTime);
     }
+
     private bool HayObstaculoSaltableFrente(Vector3 direccionFrente)
     {
         Vector3 origenBajo = transform.position + Vector3.up * 0.4f;
         Vector3 origenAlto = transform.position + Vector3.up * alturaMaxSaltable;
 
-        // Dibuja los rayos en la vista Scene (Rojo = abajo, Verde = arriba)
         Debug.DrawRay(origenBajo, direccionFrente * distanciaSaltoObstaculo, Color.red);
         Debug.DrawRay(origenAlto, direccionFrente * distanciaSaltoObstaculo, Color.green);
 
@@ -151,7 +153,6 @@ public class MovimientoJugador2 : MonoBehaviour
 
         return hayObstaculoAbajo && !hayMuroArriba;
     }
-
 
     private Vector3 CalcularDireccionEsquivandoMuros(Vector3 direccionHaciaKaya)
     {
@@ -275,6 +276,17 @@ public class MovimientoJugador2 : MonoBehaviour
         {
             scriptKaya.atrapado = true;
         }
+
+        StartCoroutine(ReiniciarPartida());
+    }
+
+    private IEnumerator ReiniciarPartida()
+    {
+        // Kaya cae al piso y se queda ahí unos segundos; recién después reinicia
+        yield return new WaitForSeconds(retrasoReinicio);
+
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
     private void AplicarGravedad(ref Vector3 move)
@@ -293,5 +305,5 @@ public class MovimientoJugador2 : MonoBehaviour
         transform.position = objetivo.position - objetivo.forward * 6f + Vector3.up * 1f;
         verticalVelocity = 0f;
         controller.enabled = true;
-    }                                                                                                         
+    }
 }

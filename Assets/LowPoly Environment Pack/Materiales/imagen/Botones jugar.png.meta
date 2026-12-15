@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: dfe8e19c38d161141aa43c653526bfe6
+guid: 5e09dc1c2c29e2945a360d54e6a60ede
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1469917370422211758
-    second: niveles_0
+      213: -4702438292826615144
+    second: Botones jugar_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -77,7 +77,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: niveles_0
+      name: Botones jugar_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 1536
-        height: 334
+        height: 346
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 25bcec680fdc99be0800000000000000
-      internalID: -1469917370422211758
+      spriteID: 89210e989459dbeb0800000000000000
+      internalID: -4702438292826615144
       vertices: []
       indices: 
       edges: []
@@ -137,7 +137,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      niveles_0: -1469917370422211758
+      Botones jugar_0: -4702438292826615144
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
