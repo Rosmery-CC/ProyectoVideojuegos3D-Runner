@@ -7020,7 +7020,7 @@ VideoPlayer:
   m_TargetMaterialRenderer: {fileID: 0}
   m_TargetMaterialProperty: <noninit>
   m_RenderMode: 1
-  m_AspectRatio: 2
+  m_AspectRatio: 4
   m_DataSource: 0
   m_TimeUpdateMode: 2
   m_PlaybackSpeed: 1
@@ -7034,7 +7034,7 @@ VideoPlayer:
   m_DirectAudioMutes: 00o
   m_ControlledAudioTrackCount: 1
   m_PlayOnAwake: 1
-  m_SkipOnDrop: 1
+  m_SkipOnDrop: 0
   m_Looping: 0
   m_WaitForFirstFrame: 1
   m_FrameReadyEventEnabled: 0
@@ -7068,8 +7068,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VideoIntroController
   videoPlayer: {fileID: 229036858}
   duracionTransicion: 0.8
+  ventajaSalidaKaya: 0.7
   scriptKaya: {fileID: 1271205622}
   scriptPolicia: {fileID: 2068083701}
+  uiManager: {fileID: 0}
+  canvasGroupHUD: {fileID: 1725667782}
 --- !u!1001 &229388788
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -26369,6 +26372,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2489856308131526256, guid: 244ce2af788c0c346b86cbc0473811b0, type: 3}
   m_PrefabInstance: {fileID: 906206913}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &907606793 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2023678911754412575, guid: 9fecec62b3c23e04baa91c74fdfd92a3, type: 3}
+  m_PrefabInstance: {fileID: 1006478570950540569}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &914514019
 GameObject:
   m_ObjectHideFlags: 0
@@ -34422,8 +34430,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -26.1, y: -51.7}
-  m_SizeDelta: {x: 200, y: 50}
+  m_AnchoredPosition: {x: 147, y: -51.700012}
+  m_SizeDelta: {x: 400, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1204106540
 MonoBehaviour:
@@ -50300,6 +50308,18 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7159981698743055430, guid: 9fecec62b3c23e04baa91c74fdfd92a3, type: 3}
   m_PrefabInstance: {fileID: 1006478570950540569}
   m_PrefabAsset: {fileID: 0}
+--- !u!225 &1725667782
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 907606793}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1001 &1726245010
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -58460,6 +58480,7 @@ MonoBehaviour:
   cointText: {fileID: 1418477232}
   timeText: {fileID: 1204106540}
   startTime: 100
+  pausado: 0
 --- !u!1001 &2025555926
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -63277,6 +63298,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1022674910681026307, guid: 9fecec62b3c23e04baa91c74fdfd92a3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2024239181}
+    - targetCorrespondingSourceObject: {fileID: 2023678911754412575, guid: 9fecec62b3c23e04baa91c74fdfd92a3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1725667782}
   m_SourcePrefab: {fileID: 100100000, guid: 9fecec62b3c23e04baa91c74fdfd92a3, type: 3}
 --- !u!1001 &2415375568672655486
 PrefabInstance:
@@ -63342,6 +63366,10 @@ PrefabInstance:
       propertyPath: objetivo
       value: 
       objectReference: {fileID: 543450651646193161}
+    - target: {fileID: 7391331195246004841, guid: c90ce0f6843e6bb4886de70f214985e2, type: 3}
+      propertyPath: capaObstaculos.m_Bits
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

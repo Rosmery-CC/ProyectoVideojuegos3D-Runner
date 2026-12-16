@@ -5,19 +5,30 @@ using TMPro;
 public class UIManager : MonoBehaviour
 {
     [Header("Textos")]
-    public TMP_Text cointText;   // texto de monedas (0 / 5)
-    public TMP_Text timeText;    // texto del temporizador
+    public TMP_Text cointText;   // Texto de monedas (0 / 5)
+    public TMP_Text timeText;    // Texto del temporizador
 
     [Header("Tiempo")]
     public float startTime = 10f;
+
+    [HideInInspector] public bool pausado = false;
 
     private int totalCoins = 0;
     private int collectedCoins = 0;
     private float timeLeft;
     private bool terminado = false;
 
+    // ==========================================
+    // INICIALIZACIÓN DE HUD Y CONTEO DE MONEDAS
+    // ==========================================
+
     private void Start()
     {
+        // Si hay un video de introducción activo en la escena, el reloj arranca pausado desde el inicio
+        VideoIntroController intro = FindFirstObjectByType<VideoIntroController>();
+        if (intro != null && intro.gameObject.activeInHierarchy)
+            pausado = true;
+
         EnsureUI();
         CountCoins();
         UpdateCoinText();
@@ -26,6 +37,7 @@ public class UIManager : MonoBehaviour
         UpdateTimeText();
     }
 
+    // Crea automáticamente el Canvas y los textos si no están asignados en escena
     private void EnsureUI()
     {
         if (cointText != null && timeText != null)
@@ -69,6 +81,7 @@ public class UIManager : MonoBehaviour
         return text;
     }
 
+    // Cuenta el total de monedas presentes en el nivel actual
     private void CountCoins()
     {
         GameObject[] taggedCoins = GameObject.FindGameObjectsWithTag("Coin");
@@ -78,7 +91,7 @@ public class UIManager : MonoBehaviour
             return;
         }
 
-        // Fallback para escenas donde las monedas no tienen tag "Coin"
+        // Búsqueda de respaldo por nombre si las monedas no tienen el tag "Coin"
         Transform[] all = FindObjectsByType<Transform>(FindObjectsSortMode.None);
         int count = 0;
         for (int i = 0; i < all.Length; i++)
@@ -88,7 +101,7 @@ public class UIManager : MonoBehaviour
             if (!looksLikeCoin)
                 continue;
 
-            // Evitar contar contenedores/prefabs padre sin collider propio de moneda
+            // Evita contar objetos padre contenedores sin collider propio
             if (all[i].GetComponent<Collider>() != null || all[i].childCount == 0)
                 count++;
         }
@@ -96,14 +109,20 @@ public class UIManager : MonoBehaviour
         totalCoins = count;
     }
 
+    // ==========================================
+    // TEMPORIZADOR Y PROGRESO DE NIVEL
+    // ==========================================
+
     private void Update()
     {
-        if (terminado) return;
+        // No descuenta tiempo si el nivel terminó o está pausado por el video de intro
+        if (terminado || pausado) return;
 
         timeLeft -= Time.deltaTime;
         timeLeft = Mathf.Max(timeLeft, 0f);
         UpdateTimeText();
 
+        // Reinicia el nivel si se agota el tiempo
         if (timeLeft <= 0f)
         {
             terminado = true;
@@ -111,6 +130,7 @@ public class UIManager : MonoBehaviour
         }
     }
 
+    // Suma una moneda recogida y avanza de nivel al completar el objetivo
     public void CoinCollected()
     {
         if (terminado) return;
@@ -137,6 +157,7 @@ public class UIManager : MonoBehaviour
             timeText.text = timeLeft.ToString("F2");
     }
 
+    // Carga la siguiente escena registrada en Build Settings
     private void LoadNextLevel()
     {
         int siguiente = SceneManager.GetActiveScene().buildIndex + 1;

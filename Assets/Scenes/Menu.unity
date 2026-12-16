@@ -882,7 +882,7 @@ MonoBehaviour:
   escenaMenu: Menu
   escenaNiveles: Niveles
   escenaNivel1: Nivel 1
-  escenaNivel2: escena2
+  escenaNivel2: Nivel 2
 --- !u!1 &963437849
 GameObject:
   m_ObjectHideFlags: 0

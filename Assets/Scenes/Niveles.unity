@@ -914,7 +914,7 @@ MonoBehaviour:
   menuPrincipal: Menu
   pantallaNiveles: Niveles
   nivel1: Nivel 1
-  nivel2: escena2
+  nivel2: Nivel 2
 --- !u!1 &1632021461
 GameObject:
   m_ObjectHideFlags: 0
@@ -1034,7 +1034,7 @@ MonoBehaviour:
   menuPrincipal: Menu
   pantallaNiveles: Niveles
   nivel1: Nivel 1
-  nivel2: escena2
+  nivel2: Nivel 2
 --- !u!1 &1742957206
 GameObject:
   m_ObjectHideFlags: 0
