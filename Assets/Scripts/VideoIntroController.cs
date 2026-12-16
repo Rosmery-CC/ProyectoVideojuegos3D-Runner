@@ -10,7 +10,7 @@ public class VideoIntroController : MonoBehaviour
 
     [Header("Scripts de Juego")]
     public MovimientoJugador scriptKaya;
-    public MovimientoJugador2 scriptPolicia;
+    public MovimientoNPC scriptPolicia;
 
     private bool terminando = false;
 
