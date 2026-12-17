@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections; // Necesario para la espera antes del Game Over
 
 [RequireComponent(typeof(CharacterController))]
 public class MovimientoJugador : MonoBehaviour
@@ -22,12 +23,15 @@ public class MovimientoJugador : MonoBehaviour
     public Transform modelTransform;
     public Transform cameraPivot;
     public Animator animator;
+    public GameOverController gameOverController; // Arrastra aquí UiManager
+    public float tiempoEsperaCaida = 1.2f;        // Segundos para ver caer a Kaya antes del cartel
 
     [HideInInspector] public bool atrapado = false;
     [HideInInspector] public bool enCinematica = false;
 
     private bool isRunning;
     private bool jumpRequested;
+    private bool gameOverLanzado = false; // Evita que se dispare más de una vez
     private Vector2 moveInput;
     private float verticalVelocity;
 
@@ -58,6 +62,13 @@ public class MovimientoJugador : MonoBehaviour
 
     private void Update()
     {
+        // Detecta el momento exacto en que el policía atrapa a Kaya
+        if (atrapado && !gameOverLanzado)
+        {
+            gameOverLanzado = true;
+            StartCoroutine(MostrarGameOverConRetraso());
+        }
+
         bool bloqueado = atrapado || enCinematica;
 
         Vector3 desiredMoveDirection = bloqueado ? Vector3.zero : GetDesiredMoveDirection();
@@ -107,6 +118,10 @@ public class MovimientoJugador : MonoBehaviour
 
             if (animator != null)
                 animator.SetTrigger(JumpHash);
+
+            // Reproduce el sonido de salto
+            if (AudioManager.instance != null)
+                AudioManager.instance.Reproducir(AudioManager.instance.sonidoSalto);
         }
 
         verticalVelocity += gravity * Time.deltaTime;
@@ -120,6 +135,15 @@ public class MovimientoJugador : MonoBehaviour
             animator.SetBool(GroundedHash, controller.isGrounded);
             animator.SetFloat(VerticalVelocityHash, verticalVelocity);
         }
+    }
+
+    private IEnumerator MostrarGameOverConRetraso()
+    {
+        // Espera a que termine la animación de Kaya cayendo al piso
+        yield return new WaitForSeconds(tiempoEsperaCaida);
+
+        if (gameOverController != null)
+            gameOverController.ActivarGameOver();
     }
 
     private Vector3 GetForward()

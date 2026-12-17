@@ -47,10 +47,12 @@ public class MovimientoNPC : MonoBehaviour
     private bool haciendoPlacaje = false;
     private bool puedeHacerPlacaje = true;
     private bool yaCapturo = false;
+    private bool silbatoTocado = false;
     private float verticalVelocity;
     private Vector3 direccionPlacaje;
+    private float ultimoSaltoTime = -10f;
+    public float cooldownSalto = 0.25f;
 
-    // Escalas originales (para evitar que el NPC crezca)
     private Vector3 escalaOriginal;
     private Vector3 escalaModeloOriginal;
 
@@ -61,7 +63,6 @@ public class MovimientoNPC : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
 
-        // El NavMeshAgent interfiere con el CharacterController
         NavMeshAgent agente = GetComponent<NavMeshAgent>();
         if (agente != null)
             agente.enabled = false;
@@ -81,27 +82,34 @@ public class MovimientoNPC : MonoBehaviour
             escalaModeloOriginal = modelTransform.localScale;
 
         if (capaObstaculos.value == 0)
-            Debug.LogWarning("MovimientoNPC: 'Capa Obstaculos' está en Nothing. No detectará obstáculos.");
+        {
+            int fallback = LayerMask.GetMask("Obstaculo", "Obstacle", "Obstacles");
+            if (fallback != 0)
+            {
+                capaObstaculos = fallback;
+            }
+        }
     }
 
     private void LateUpdate()
     {
         if (transform.localScale != escalaOriginal)
-        {
-            Debug.LogWarning("La escala del NPC cambió a " + transform.localScale + ". Se restauró.");
             transform.localScale = escalaOriginal;
-        }
 
         if (modelTransform != null && modelTransform.localScale != escalaModeloOriginal)
-        {
-            Debug.LogWarning("La escala del modelo cambió a " + modelTransform.localScale + ". Se restauró.");
             modelTransform.localScale = escalaModeloOriginal;
-        }
     }
 
     private void Update()
     {
         if (objetivo == null) return;
+
+        // Toca el silbato una sola vez cuando inicia la persecución activa
+        if (!silbatoTocado && AudioManager.instance != null)
+        {
+            silbatoTocado = true;
+            AudioManager.instance.Reproducir(AudioManager.instance.sonidoSilbatoPolicia);
+        }
 
         if (yaCapturo)
         {
@@ -150,14 +158,41 @@ public class MovimientoNPC : MonoBehaviour
         float velocidadActual = (distanciaAlObjetivo > distanciaParaAcelerar) ? sprintSpeed : runSpeed;
         Vector3 move = isRunning ? desiredMoveDirection * velocidadActual : Vector3.zero;
 
-        if (controller.isGrounded)
-        {
-            if (verticalVelocity < 0f)
-                verticalVelocity = -2f;
+        bool grounded = controller.isGrounded;
+        if (grounded && verticalVelocity < 0f)
+            verticalVelocity = -2f;
 
-            if (isRunning && HayObstaculoSaltableFrente(desiredMoveDirection))
+        bool obstaculoFrente = isRunning && (
+            HayObstaculoSaltableFrente(desiredMoveDirection) ||
+            HayObstaculoSaltableFrente(direccion.normalized)
+        );
+
+        if (grounded && obstaculoFrente && Time.time >= ultimoSaltoTime + cooldownSalto)
+        {
+            verticalVelocity = Mathf.Max(verticalVelocity, jumpForce);
+            ultimoSaltoTime = Time.time;
+            if (animator != null)
             {
-                verticalVelocity = jumpForce;
+                animator.ResetTrigger(JumpHash);
+                animator.SetTrigger(JumpHash);
+            }
+        }
+
+        verticalVelocity += gravity * Time.deltaTime;
+        move.y = verticalVelocity;
+
+        CollisionFlags flags = controller.Move(move * Time.deltaTime);
+
+        bool chocoDeFrente = (flags & CollisionFlags.Sides) != 0;
+        if (controller.isGrounded && chocoDeFrente && isRunning && verticalVelocity <= 0.1f && Time.time >= ultimoSaltoTime + cooldownSalto)
+        {
+            Vector3 dir = desiredMoveDirection.sqrMagnitude > 0.001f ? desiredMoveDirection.normalized : direccion.normalized;
+            Vector3 origenAlto = transform.position + Vector3.up * Mathf.Max(alturaMaxSaltable, 1.1f);
+            bool muroAlto = RaycastObstaculo(origenAlto, dir, Mathf.Max(0.6f, distanciaSaltoObstaculo));
+            if (!muroAlto)
+            {
+                verticalVelocity = Mathf.Max(verticalVelocity, jumpForce * 0.9f);
+                ultimoSaltoTime = Time.time;
                 if (animator != null)
                 {
                     animator.ResetTrigger(JumpHash);
@@ -165,35 +200,65 @@ public class MovimientoNPC : MonoBehaviour
                 }
             }
         }
-
-        verticalVelocity += gravity * Time.deltaTime;
-        move.y = verticalVelocity;
-
-        controller.Move(move * Time.deltaTime);
     }
 
     private bool HayObstaculoSaltableFrente(Vector3 direccionFrente)
     {
-        Vector3 origenBajo = transform.position + Vector3.up * 0.4f;
-        Vector3 origenAlto = transform.position + Vector3.up * alturaMaxSaltable;
+        if (direccionFrente.sqrMagnitude < 0.001f)
+            return false;
 
-        Debug.DrawRay(origenBajo, direccionFrente * distanciaSaltoObstaculo, Color.red);
-        Debug.DrawRay(origenAlto, direccionFrente * distanciaSaltoObstaculo, Color.green);
+        direccionFrente.Normalize();
 
-        bool hayObstaculoAbajo = Physics.Raycast(origenBajo, direccionFrente, distanciaSaltoObstaculo, capaObstaculos);
-        bool hayMuroArriba = Physics.Raycast(origenAlto, direccionFrente, distanciaSaltoObstaculo, capaObstaculos);
+        Vector3 origenBajo = transform.position + Vector3.up * 0.2f;
+        Vector3 origenMedio = transform.position + Vector3.up * 0.6f;
+        Vector3 origenAlto = transform.position + Vector3.up * Mathf.Max(alturaMaxSaltable, 1.1f);
 
-        return hayObstaculoAbajo && !hayMuroArriba;
+        float distancia = Mathf.Max(0.6f, distanciaSaltoObstaculo);
+
+        bool hayObstaculoAbajo = RaycastObstaculo(origenBajo, direccionFrente, distancia);
+        bool hayObstaculoMedio = RaycastObstaculo(origenMedio, direccionFrente, distancia);
+        bool hayMuroArriba = RaycastObstaculo(origenAlto, direccionFrente, distancia);
+
+        return (hayObstaculoAbajo || hayObstaculoMedio) && !hayMuroArriba;
+    }
+
+    private bool RaycastObstaculo(Vector3 origen, Vector3 direccion, float distancia)
+    {
+        int mask = capaObstaculos.value;
+        if (mask == 0)
+        {
+            mask = LayerMask.GetMask("Obstaculo", "Obstacle", "Obstacles");
+            if (mask == 0)
+                mask = Physics.DefaultRaycastLayers;
+        }
+
+        RaycastHit[] hits = Physics.RaycastAll(origen, direccion, distancia, mask, QueryTriggerInteraction.Ignore);
+        for (int i = 0; i < hits.Length; i++)
+        {
+            Collider col = hits[i].collider;
+            if (col == null) continue;
+            if (col.transform == transform || col.transform.IsChildOf(transform)) continue;
+            if (objetivo != null && (col.transform == objetivo || col.transform.IsChildOf(objetivo))) continue;
+            if (hits[i].normal.y > 0.75f && hits[i].point.y <= transform.position.y + 0.15f)
+                continue;
+            return true;
+        }
+        return false;
     }
 
     private Vector3 CalcularDireccionEsquivandoMuros(Vector3 direccionHaciaKaya)
     {
-        Vector3 origen = transform.position + Vector3.up * alturaMaxSaltable;
-        Vector3 derecha = Vector3.Cross(Vector3.up, direccionHaciaKaya);
+        if (direccionHaciaKaya.sqrMagnitude < 0.001f)
+            return direccionHaciaKaya;
 
-        bool choqueCentro = Physics.Raycast(origen, direccionHaciaKaya, distanciaSaltoObstaculo, capaObstaculos);
-        bool choqueDerecha = Physics.Raycast(origen, (direccionHaciaKaya + derecha * 0.5f).normalized, distanciaSaltoObstaculo, capaObstaculos);
-        bool choqueIzquierda = Physics.Raycast(origen, (direccionHaciaKaya - derecha * 0.5f).normalized, distanciaSaltoObstaculo, capaObstaculos);
+        direccionHaciaKaya.Normalize();
+        Vector3 origen = transform.position + Vector3.up * Mathf.Max(alturaMaxSaltable, 1.1f);
+        Vector3 derecha = Vector3.Cross(Vector3.up, direccionHaciaKaya).normalized;
+        float distancia = Mathf.Max(0.6f, distanciaSaltoObstaculo);
+
+        bool choqueCentro = RaycastObstaculo(origen, direccionHaciaKaya, distancia);
+        bool choqueDerecha = RaycastObstaculo(origen, (direccionHaciaKaya + derecha * 0.5f).normalized, distancia);
+        bool choqueIzquierda = RaycastObstaculo(origen, (direccionHaciaKaya - derecha * 0.5f).normalized, distancia);
 
         Vector3 desvio = Vector3.zero;
 
@@ -212,7 +277,10 @@ public class MovimientoNPC : MonoBehaviour
             desvio = derecha * (fuerzaEsquive * 0.6f);
         }
 
-        return (direccionHaciaKaya + desvio).normalized;
+        Vector3 resultado = direccionHaciaKaya + desvio;
+        if (resultado.sqrMagnitude < 0.001f)
+            return direccionHaciaKaya;
+        return resultado.normalized;
     }
 
     private IEnumerator IniciarPlacaje(Vector3 direccionHaciaKaya)
@@ -263,7 +331,6 @@ public class MovimientoNPC : MonoBehaviour
         if (haciaKayaActual.sqrMagnitude > 0.01f)
         {
             direccionPlacaje = Vector3.Slerp(direccionPlacaje, haciaKayaActual.normalized, punteriaPlacaje * Time.deltaTime).normalized;
-
             if (modelTransform != null)
             {
                 modelTransform.rotation = Quaternion.LookRotation(direccionPlacaje, Vector3.up);
@@ -290,11 +357,14 @@ public class MovimientoNPC : MonoBehaviour
         haciendoPlacaje = false;
         isRunning = false;
 
+        // Reproduce el sonido del placaje/golpe justo al atrapar a Kaya
+        if (AudioManager.instance != null)
+            AudioManager.instance.Reproducir(AudioManager.instance.sonidoPlacajePolicia);
+
         Animator kayaAnimator = objetivo.GetComponentInChildren<Animator>();
         if (kayaAnimator != null)
         {
             kayaAnimator.SetTrigger("CaerAlPiso");
-
             Transform modeloKaya = kayaAnimator.transform;
             modeloKaya.localPosition = new Vector3(
                 modeloKaya.localPosition.x,
@@ -315,7 +385,6 @@ public class MovimientoNPC : MonoBehaviour
     private IEnumerator ReiniciarPartida()
     {
         yield return new WaitForSeconds(retrasoReinicio);
-
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
@@ -326,6 +395,7 @@ public class MovimientoNPC : MonoBehaviour
         {
             verticalVelocity = -2f;
         }
+
         verticalVelocity += gravity * Time.deltaTime;
         move.y = verticalVelocity;
     }

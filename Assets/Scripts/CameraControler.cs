@@ -4,27 +4,20 @@ using UnityEngine.InputSystem;
 public class CameraController : MonoBehaviour
 {
     public Transform pivot;
-    public float sensitivity = 0.2f;
 
-    private Vector2 lookInput;
-    private float yaw = 0f;
-    private float pitch = 0f;
+    [Header("Ángulo fijo detrás de Kaya")]
+    public float anguloVerticalFijo = 15f; // Inclina un poco la cámara hacia abajo para ver mejor el camino
 
+    // Se deja vacío para que el PlayerInput no marque error si aún tiene conectado OnLook
     public void OnLook(InputAction.CallbackContext context)
     {
-        lookInput = context.ReadValue<Vector2>();
     }
 
-    private void Update()
+    private void Start()
     {
-        yaw += lookInput.x * sensitivity;
-        pitch -= lookInput.y * sensitivity;
-
-        pitch = Mathf.Clamp(pitch, -45f, 60f);
-
         if (pivot != null)
         {
-            pivot.localRotation = Quaternion.Euler(pitch, yaw, 0f);
+            pivot.localRotation = Quaternion.Euler(anguloVerticalFijo, 0f, 0f);
         }
     }
 }

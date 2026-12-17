@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
@@ -9,7 +10,7 @@ public class UIManager : MonoBehaviour
     public TMP_Text timeText;    // texto del temporizador
 
     [Header("Tiempo")]
-    public float startTime = 10f;
+    public float startTime = 30f; // Ajusta los segundos del nivel desde el Inspector
 
     private int totalCoins = 0;
     private int collectedCoins = 0;
@@ -115,14 +116,32 @@ public class UIManager : MonoBehaviour
     {
         if (terminado) return;
 
+        // Sonido al recoger la moneda
+        if (AudioManager.instance != null)
+            AudioManager.instance.Reproducir(AudioManager.instance.sonidoMoneda);
+
         collectedCoins++;
         UpdateCoinText();
 
         if (totalCoins > 0 && collectedCoins >= totalCoins)
         {
             terminado = true;
-            LoadNextLevel();
+            StartCoroutine(CompletarNivelConSonido());
         }
+    }
+
+    private IEnumerator CompletarNivelConSonido()
+    {
+        if (AudioManager.instance != null)
+        {
+            AudioManager.instance.DetenerMusica();
+            AudioManager.instance.Reproducir(AudioManager.instance.sonidoNivelCompletado);
+        }
+
+        // Breve espera para que se escuche la fanfarria antes de cambiar de escena
+        yield return new WaitForSeconds(1.2f);
+
+        LoadNextLevel();
     }
 
     private void UpdateCoinText()
@@ -147,7 +166,8 @@ public class UIManager : MonoBehaviour
         }
         else
         {
-            Debug.Log("No hay más niveles en Build Settings.");
+            // Regresa al menú principal (escena 0) al terminar el Nivel 2
+            SceneManager.LoadScene(0);
         }
     }
 }
